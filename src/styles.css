@@ -1,0 +1,348 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1c2430;
+  --color-cream: #fff6e8;
+  --color-sky: #8fd0ff;
+  --color-sun: #ffd056;
+  --color-orange: #ff6a2c;
+  --color-leaf: #3cbe6e;
+  --color-sea: #2b8fd0;
+  --color-grape: #b07cff;
+  --color-mud: #c4844a;
+  --color-bubble: #ff8fb8;
+  --font-display: "Avenir Next", "Trebuchet MS", ui-rounded, sans-serif;
+  --radius-toy: 1.4rem;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html,
+  body {
+    margin: 0;
+    height: 100%;
+    background: var(--color-sky);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    overflow: hidden;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+.game-root {
+  position: fixed;
+  inset: 0;
+  touch-action: none;
+  overflow: hidden;
+  background: var(--color-sky);
+}
+
+.game-root canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.chrome,
+.menu,
+.hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.chrome {
+  z-index: 4;
+}
+
+.menu,
+.hud {
+  z-index: 3;
+  transition: opacity 620ms ease;
+}
+
+.menu.is-off,
+.hud.is-off {
+  opacity: 0;
+}
+
+.menu.is-off,
+.menu.is-off *,
+.hud.is-off,
+.hud.is-off * {
+  pointer-events: none !important;
+}
+
+.menu > *,
+.hud > *,
+.chrome > * {
+  pointer-events: auto;
+}
+
+.top-actions {
+  position: absolute;
+  top: max(0.7rem, env(safe-area-inset-top));
+  right: max(0.7rem, env(safe-area-inset-right));
+  display: flex;
+  gap: 0.55rem;
+}
+
+.home-btn {
+  position: absolute;
+  top: max(0.7rem, env(safe-area-inset-top));
+  left: max(0.7rem, env(safe-area-inset-left));
+}
+
+.star-row {
+  position: absolute;
+  top: max(4.8rem, calc(env(safe-area-inset-top) + 4.4rem));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-cream) 82%, transparent);
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--color-ink) 18%, transparent);
+  color: var(--color-ink);
+}
+
+.star-row svg {
+  width: 1.7rem;
+  height: 1.7rem;
+  transition: transform 280ms ease;
+}
+
+.star-row.is-full svg {
+  transform: scale(1.12);
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  padding:
+    max(5.2rem, calc(env(safe-area-inset-top) + 4.4rem))
+    0.8rem
+    clamp(10rem, 30vh, 18rem);
+  gap: 0.7rem;
+}
+
+.track-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+.menu-spacer {
+  flex: 1;
+  pointer-events: none;
+}
+
+.car-row {
+  display: flex;
+  gap: 0.65rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+  padding: 0.35rem 0.8rem 0.9rem;
+  scrollbar-width: none;
+}
+
+.car-row::-webkit-scrollbar {
+  display: none;
+}
+
+.play-wrap {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 0.35rem;
+}
+
+.toy-btn {
+  position: relative;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  box-shadow:
+    0 7px 0 var(--color-ink),
+    0 12px 22px color-mix(in srgb, var(--color-ink) 18%, transparent);
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.toy-btn:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 3px 0 var(--color-ink),
+    0 8px 16px color-mix(in srgb, var(--color-ink) 16%, transparent);
+}
+
+.toy-btn:focus-visible {
+  outline: 4px solid var(--color-sun);
+  outline-offset: 3px;
+}
+
+.toy-btn.is-on {
+  background: var(--color-sun);
+  transform: translateY(-2px);
+}
+
+.icon-btn {
+  width: 3.6rem;
+  height: 3.6rem;
+}
+
+.track-btn {
+  width: 5rem;
+  height: 5rem;
+}
+
+.car-btn {
+  width: 4.7rem;
+  height: 4.7rem;
+}
+
+.play-btn {
+  width: 6.5rem;
+  height: 6.5rem;
+  background: var(--color-orange);
+  color: var(--color-cream);
+}
+
+.turbo {
+  position: absolute;
+  right: max(0.85rem, env(safe-area-inset-right));
+  bottom: max(0.85rem, env(safe-area-inset-bottom));
+  width: 7.4rem;
+  height: 7.4rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.42rem;
+  background: conic-gradient(var(--color-sun) calc(var(--p, 1) * 1turn), color-mix(in srgb, var(--color-cream) 55%, transparent) 0);
+  box-shadow:
+    0 8px 0 var(--color-ink),
+    0 14px 26px color-mix(in srgb, var(--color-ink) 22%, transparent);
+  touch-action: manipulation;
+}
+
+.turbo-core {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-orange);
+  color: var(--color-cream);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 7px 0 color-mix(in srgb, white 38%, transparent);
+  transition: transform 180ms ease;
+}
+
+.turbo:active .turbo-core {
+  transform: scale(0.94);
+}
+
+.toy-btn svg,
+.turbo svg,
+.star-row svg {
+  pointer-events: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-height: 520px) {
+  .menu {
+    padding-bottom: 6.2rem;
+    gap: 0.35rem;
+  }
+
+  .track-btn,
+  .car-btn,
+  .icon-btn {
+    width: 3.4rem;
+    height: 3.4rem;
+  }
+
+  .play-btn {
+    width: 4.4rem;
+    height: 4.4rem;
+  }
+}
+
+@media (min-width: 800px) {
+  .track-btn {
+    width: 6rem;
+    height: 6rem;
+  }
+
+  .car-btn {
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+
+  .play-btn {
+    width: 7.4rem;
+    height: 7.4rem;
+  }
+
+  .turbo {
+    width: 8.6rem;
+    height: 8.6rem;
+  }
+
+  .icon-btn {
+    width: 4rem;
+    height: 4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .hud,
+  .toy-btn,
+  .turbo-core,
+  .star-row svg {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .turbo.is-ready .turbo-core {
+    animation: turbo-breathe 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes turbo-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
